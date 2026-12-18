@@ -1,0 +1,11 @@
+services:
+  web:
+    build: .
+    container_name: fcps-web
+    ports: ["3000:80"]
+    networks: [fcps-net]
+    restart: unless-stopped
+
+networks:
+  fcps-net:
+    external: true

@@ -1,0 +1,11 @@
+:root { font-family: system-ui, sans-serif; color-scheme: light dark; }
+body { margin: 0; }
+.app { max-width: 720px; margin: 0 auto; padding: 1.5rem; }
+.filters { display: flex; gap: 1rem; margin-bottom: 1rem; }
+.thread { display: flex; flex-direction: column; gap: .75rem; min-height: 40vh; }
+.msg { padding: .6rem .8rem; border-radius: 8px; white-space: pre-wrap; max-width: 85%; }
+.msg.user { align-self: flex-end; background: #2563eb; color: #fff; }
+.msg.assistant { align-self: flex-start; background: rgba(127,127,127,.15); }
+.sources { margin: .5rem 0 0; padding-left: 1.1rem; font-size: .85rem; }
+.composer { display: flex; gap: .5rem; margin-top: 1rem; }
+.composer input { flex: 1; padding: .6rem; }

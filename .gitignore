@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+*.egg-info/
+# Java
+target/
+.mvn/wrapper/maven-wrapper.jar
+# Node
+node_modules/
+dist/
+# Env + data
+.env
+data/raw/*
+!data/raw/.gitkeep
+.idea/
+.vscode/
+.DS_Store

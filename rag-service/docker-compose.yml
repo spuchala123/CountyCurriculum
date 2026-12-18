@@ -1,0 +1,22 @@
+services:
+  rag-service:
+    build: .
+    container_name: fcps-rag-service
+    environment:
+      SERVICE_TOKEN: ${SERVICE_TOKEN:-dev-service-token}
+      DATABASE_URL: postgresql://fcps:${POSTGRES_PASSWORD:-fcps_dev}@fcps-db:5432/fcps
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    ports: ["8000:8000"]
+    volumes:
+      - ./data:/srv/data
+    networks: [fcps-net]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/healthz')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+networks:
+  fcps-net:
+    external: true

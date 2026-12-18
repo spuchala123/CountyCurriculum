@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: orchestrator
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/fcps}
+    username: ${SPRING_DATASOURCE_USERNAME:fcps}
+    password: ${SPRING_DATASOURCE_PASSWORD:fcps_dev}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        default_schema: app
+  flyway:
+    schemas: app
+    default-schema: app
+    create-schemas: true
+
+rag:
+  base-url: ${RAG_BASE_URL:http://localhost:8000}
+  service-token: ${RAG_SERVICE_TOKEN:dev-service-token}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

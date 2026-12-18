@@ -1,0 +1,17 @@
+services:
+  orchestrator:
+    build: .
+    container_name: fcps-orchestrator
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://fcps-db:5432/fcps
+      SPRING_DATASOURCE_USERNAME: fcps
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-fcps_dev}
+      RAG_BASE_URL: http://fcps-rag-service:8000
+      RAG_SERVICE_TOKEN: ${RAG_SERVICE_TOKEN:-dev-service-token}
+    ports: ["8080:8080"]
+    networks: [fcps-net]
+    restart: on-failure
+
+networks:
+  fcps-net:
+    external: true
